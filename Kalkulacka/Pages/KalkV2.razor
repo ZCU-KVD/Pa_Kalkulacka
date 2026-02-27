@@ -1,0 +1,51 @@
+﻿@page "/kalk2"
+
+<PageTitle>Kalkulačka</PageTitle>
+
+<h1>Matematické operace - short</h1>
+<hr />
+
+<label for="num1">Číslo 1:</label>
+<input id="num1" type="number" @bind="cislo1" />
+<br />
+<label for="num2">Číslo 2:</label>
+<input id="num2" type="number" @bind="cislo2" />
+
+<div class="mt-3">
+    <button type="button" @onclick="Scitani" class="btn btn-primary">Sčítání</button>
+    <button type="button" @onclick="Odcitani" class="btn btn-secondary">Odčítání</button>
+    <button type="button" @onclick="Nasobeni" class="btn btn-success">Násobení</button>
+    <button type="button" @onclick="Deleni" class="btn btn-info">Dělení</button>
+
+</div>
+<div class="mt-3">
+    <label for="vysl">Výsledek:</label>
+    <input id="vysl" @bind="vysledek" readonly />
+</div>
+
+@code {
+    private short cislo1;
+    private short cislo2;
+    private short vysledek;
+
+    private void Scitani()
+    {
+        vysledek = (short)(cislo1 + cislo2);
+    }
+
+    private void Odcitani()
+    {
+        vysledek = (short)(cislo1 - cislo2);
+    }
+
+    private void Nasobeni()
+    {
+        vysledek = (short)(cislo1 * cislo2);
+    }
+
+    private void Deleni()
+    {
+        if (cislo2 != 0)
+            vysledek = (short)(cislo1 / cislo2);
+    }
+}
